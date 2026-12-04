@@ -352,4 +352,125 @@
     align-self: flex-start !important;
   }
 
+  /* ── 13. Refined GitHub CI Status Dropdown ─ */
+  /* the check mark next to the repo name ( refined-github `rgh-ci-link` ) injects github's classic `.commit-build-statuses` popover; the react repo overview page ships only part of its css ( no `.dropdown-menu` base / `.merge-status-*` / `.branch-action-item` / `.avatar` / `.css-truncate` ), so the popover renders transparent and in-flow over the repo nav; restore the classic rules at the same values and specificity ( `:where()` ), scoped to `.commit-build-statuses`; no-op on pages that already load them ( e.g. the pull request list ) */
+  :where(.commit-build-statuses) .dropdown-menu {
+    z-index: 100;
+    width: 160px;
+    padding-top: var(--control-small-paddingBlock);
+    padding-bottom: var(--control-small-paddingBlock);
+    margin-top: var(--base-size-2);
+    background-color: var(--overlay-bgColor);
+    border: var(--borderWidth-thin) solid var(--borderColor-default);
+    border-radius: var(--borderRadius-medium);
+    box-shadow: var(--shadow-floating-small);
+    background-clip: padding-box;
+    list-style: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+  :where(.commit-build-statuses) .dropdown-menu::before,
+  :where(.commit-build-statuses) .dropdown-menu::after {
+    content: "";
+    display: inline-block;
+    position: absolute;
+  }
+  :where(.commit-build-statuses) .dropdown-menu::before {
+    border: 8px solid transparent;
+    border-bottom: 8px solid var(--borderColor-default);
+  }
+  :where(.commit-build-statuses) .dropdown-menu::after {
+    border: 7px solid transparent;
+    border-bottom: 7px solid var(--overlay-bgColor);
+  }
+  :where(.commit-build-statuses) .dropdown-menu-e {
+    width: auto;
+    margin-top: 0;
+    margin-left: var(--base-size-8);
+    top: 0;
+    left: 100%;
+  }
+  :where(.commit-build-statuses) .dropdown-menu-e::before {
+    border-color: transparent;
+    border-right-color: var(--borderColor-default);
+    top: 10px;
+    left: -16px;
+  }
+  :where(.commit-build-statuses) .dropdown-menu-e::after {
+    top: calc(var(--base-size-12) - var(--borderWidth-thin));
+    border-color: transparent;
+    border-right-color: var(--overlay-bgColor);
+    left: -14px;
+  }
+  @media (width >= 1150px) {
+    .commit-build-statuses .status-checks-dropdown {
+      width: 500px;
+    }
+  }
+  :where(.commit-build-statuses) .avatar {
+    vertical-align: middle;
+    background-color: var(--avatar-bgColor);
+    border-radius: var(--borderRadius-medium);
+    box-shadow: 0 0 0 1px var(--avatar-borderColor);
+    flex-shrink: 0;
+    line-height: 1;
+    display: inline-block;
+    overflow: hidden;
+  }
+  :where(.commit-build-statuses) .css-truncate .css-truncate-target,
+  :where(.commit-build-statuses) .css-truncate.css-truncate-target {
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+    vertical-align: top;
+    max-width: 125px;
+    display: inline-block;
+  }
+  :where(.commit-build-statuses) .branch-action-item {
+    padding: var(--base-size-16) var(--base-size-16) var(--base-size-16) 55px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  :where(.commit-build-statuses) .branch-action-item-simple {
+    padding-left: var(--base-size-16);
+  }
+  :where(.commit-build-statuses) .status-heading {
+    margin-bottom: 1px;
+  }
+  :where(.commit-build-statuses) .status-meta {
+    color: var(--fgColor-muted);
+  }
+  :where(.commit-build-statuses) .status-actions {
+    margin-left: auto;
+  }
+  :where(.commit-build-statuses) .merge-status-list {
+    max-height: 0;
+    margin: var(--base-size-16) calc(var(--base-size-16) * -1) calc(var(--base-size-16) * -1) -55px;
+    padding: 0;
+    transition: max-height .25s ease-in-out;
+    overflow-y: auto;
+  }
+  :where(.commit-build-statuses) .branch-action-item-simple .merge-status-list {
+    margin-left: calc(var(--base-size-16) * -1);
+  }
+  :where(.commit-build-statuses) .merge-status-item {
+    padding: var(--base-size-8) var(--base-size-16);
+    background-color: var(--bgColor-muted);
+    border-bottom: var(--borderWidth-thin) solid var(--borderColor-default);
+    position: relative;
+  }
+  :where(.commit-build-statuses) .branch-action-item-simple .merge-status-item {
+    padding-left: var(--base-size-12);
+  }
+  :where(.commit-build-statuses) .merge-status-item:last-child:not(.review-item) {
+    border-bottom: 0;
+  }
+  :where(.commit-build-statuses) .merge-status-item .css-truncate-target {
+    max-width: 100%;
+  }
+  :where(.commit-build-statuses) .merge-status-icon {
+    min-width: 30px;
+  }
+
 } /* @-moz-document: github.com */

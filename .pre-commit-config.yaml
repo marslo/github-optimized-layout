@@ -40,17 +40,17 @@ repos:
         args: [--whitespaces-count, '2']
 
   - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: v18.0.0
+    rev: v18.2.0
     hooks:
       - id: stylelint
         name: Stylelint
         additional_dependencies:
-          - 'stylelint@18.0.0'
+          - 'stylelint@18.2.0'
         args: ['--fix']
         files: '\.css$'
 
   - repo: https://github.com/crate-ci/typos
-    rev: v1.52.2
+    rev: v1.53.0
     hooks:
       - id: typos
         name: Typos
