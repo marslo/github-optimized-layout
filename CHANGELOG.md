@@ -1,3 +1,19 @@
+## [1.1.11](https://github.com/marslo/github-optimized-layout/compare/v1.1.10...v1.1.11) (2026-12-04)
+
+### Bug Fixes
+
+* **layout**: restore ci status popover styles ([c3b6638](https://github.com/marslo/github-optimized-layout/commit/c3b6638024050686919be2b586e82b9d07d2abb3))
+  - add the `.dropdown-menu`, `.merge-status-*`, `.branch-action-item`, `.avatar` and `.css-truncate` rules the react repo page does not ship for the `.commit-build-statuses` popover
+  - scope the rules with `:where(.commit-build-statuses)` so specificity matches the classic css
+  - keep it a no-op on pages that already load the classic css, e.g. the pull request list
+
+### CI/CD
+
+* **release**: adapt changelog transform to parser 7 ([6a06885](https://github.com/marslo/github-optimized-layout/commit/6a06885a7ed67298c121ff9eeb20a5d14aff09cf))
+  - file commits without a conventional type under the "Others" section
+  - join body and footer with a blank line so trailers keep their spacing
+  - drop the trailing squash-merge `---------` separator from commit bodies
+
 ## [1.1.10](https://github.com/marslo/github-optimized-layout/compare/v1.1.9...v1.1.10) (2026-11-25)
 
 ### Bug Fixes
