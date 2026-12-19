@@ -1,3 +1,12 @@
+## [1.1.13](https://github.com/marslo/github-optimized-layout/compare/v1.1.12...v1.1.13) (2026-12-19)
+
+### Bug Fixes
+
+* **tampermonkey**, **layout**: limit whitespace marks to diff lines ([dd010f5](https://github.com/marslo/github-optimized-layout/commit/dd010f5320683f722c4f728a074bf925f725bb48))
+  - match only diff line containers in the highlighter and drop the `td` / `parentElement` fallbacks
+  - hide the space dot markers inside `.markdown-body`, except in diff lines such as suggested changes
+  - bump the userscript to `1.1.1` and update the README
+
 ## [1.1.12](https://github.com/marslo/github-optimized-layout/compare/v1.1.11...v1.1.12) (2026-12-19)
 
 ### Bug Fixes
