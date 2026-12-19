@@ -472,5 +472,10 @@
   :where(.commit-build-statuses) .merge-status-icon {
     min-width: 30px;
   }
+  /* popover open: lift the whole global header ( the popover's stacking context ) above the pr sticky header bar ( `StickyHeaderSlot`, z-index `--zIndex-sticky + 2` ) and the page content; stays below primer dialogs ( `#__primerPortalRoot__`, z-index 1000 ) */
+  .header-wrapper:has(details.commit-build-statuses[open]) {
+    position: relative !important;
+    z-index: 500 !important;
+  }
 
 } /* @-moz-document: github.com */
