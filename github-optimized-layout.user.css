@@ -192,6 +192,10 @@
   /* Hide RGH whitespace markers on non-diff pages */
   /* csslint ignore:start */
   body:not(:has(#diff-comparison-viewer-container)) [data-rgh-whitespace="space"] { background-image: none !important; }
+  /* hide RGH whitespace markers in markdown ( pr description, comments, bot summaries ) except inside diff lines such as suggested changes */
+  .markdown-body [data-rgh-whitespace="space"]:not(
+    :where( [data-diff-cell="text"], [class*="diffTextInner"], [class*="diff-text-inner"], .blob-code-inner ) *
+  ) { background-image: none !important; }
   /* csslint ignore:end */
 
   /* ── 7. Contribution Calendar ─────────────── */

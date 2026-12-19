@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub PR trailing whitespace highlighter
 // @description  Highlight trailing whitespace in PR diffs
-// @version      1.1.0
+// @version      1.1.1
 // @include      https://github.com/*/pull/*
 // @run-at       document-idle
 // @grant        none
@@ -10,7 +10,8 @@
 const STYLE = 'background-color: rgba(255, 60, 60, 0.3)';
 const ATTR = 'data-rgh-trailing-marked';
 const WS = '[data-rgh-whitespace]'; // space + tab spans from refined-github
-const LINE = '.blob-code-inner, .diff-text-inner, td'; // classic / new diff view line container
+// diff code line containers only: react diff text cell ( stable `data-diff-cell` attribute ), `diffTextInner` / `diff-text-inner` class ( hash suffix ignored ), classic `.blob-code-inner`
+const LINE = '[data-diff-cell="text"], [class*="diffTextInner"], [class*="diff-text-inner"], .blob-code-inner';
 
 function mark( span ) {
   if ( span.hasAttribute(ATTR) ) return;
@@ -33,7 +34,8 @@ function markLine( line ) {
 function markTrailing() {
   const lines = new Set();
   for ( const span of document.querySelectorAll(WS) ) {
-    lines.add( span.closest(LINE) || span.parentElement );
+    const line = span.closest( LINE );
+    if ( line ) lines.add( line ); // whitespace outside a diff line ( description, comments, titles ) is skipped
   }
   lines.forEach( markLine );
 }
