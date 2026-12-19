@@ -1,3 +1,11 @@
+## [1.1.12](https://github.com/marslo/github-optimized-layout/compare/v1.1.11...v1.1.12) (2026-12-19)
+
+### Bug Fixes
+
+* **layout**: show ci status popover above sticky pr header ([7dffc2f](https://github.com/marslo/github-optimized-layout/commit/7dffc2f017f7df34ddb947ee23df9b93e50bd4f5))
+  - raise `.header-wrapper` to `z-index: 500` only while `details.commit-build-statuses` is open
+  - keep it below the primer dialog layer (`#__primerPortalRoot__`)
+
 ## [1.1.11](https://github.com/marslo/github-optimized-layout/compare/v1.1.10...v1.1.11) (2026-12-04)
 
 ### Bug Fixes
